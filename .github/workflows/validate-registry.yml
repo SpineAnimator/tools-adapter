@@ -1,0 +1,34 @@
+name: Validate tools-adapter registry
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "adapter-registry.json"
+      - "adapter-registry.schema.json"
+      - "scripts/**"
+      - "tests/**"
+      - ".github/workflows/validate-registry.yml"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run registry contract tests
+        run: python -m unittest discover -s tests -v
+      - name: Validate public registry
+        run: python scripts/validate_registry.py
+      - name: Validate JSON Schema syntax
+        run: python -m json.tool adapter-registry.schema.json > /dev/null
