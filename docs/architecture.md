@@ -60,6 +60,10 @@ Before a runtime connection is added, define:
 6. Audit correlation from SA job ID to adapter execution and artifact hashes.
 7. Contract tests and real Spine Editor 4.3.26 acceptance.
 
+## 5a. Adjacent browser PSD intake
+
+The registry also lists `psd-to-spine-browser`, owned by [SpineAnimator/scripts-psd-2-spine](https://github.com/SpineAnimator/scripts-psd-2-spine). That tool owns browser-local PSD/PSB intake and ag-psd parsing. Its separate Pages E2E evidence proves URL retrieval and PSD parsing only; it does not make this catalogue an execution service, does not connect SA-Marge to the manifest, and does not prove a target ZIP was accepted by Spine Editor 4.3.26. The source repository and SA-WIKI remain authoritative for implementation and acceptance evidence.
+
 ## 6. Security requirements
 
 - No secrets, credentials, private keys, cookies, license material or signed URLs in this repository or Pages output.
