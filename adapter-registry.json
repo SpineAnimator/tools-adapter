@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-22",
+  "node": {
+    "id": "SA-INFRA-TOOLS-ADAPTER",
+    "name": "SpineAnimator Tools Adapter Node",
+    "role": "public-static-adapter-catalogue",
+    "repository": "https://github.com/SpineAnimator/tools-adapter",
+    "pages": "https://spineanimator.github.io/tools-adapter/",
+    "wiki": "https://github.com/SpineAnimator/SA-wiki"
+  },
+  "notice": "Informational registry only. No adapter runtime is certified healthy or production-ready by this catalogue.",
+  "adapters": [
+    {
+      "id": "sa-marge-native",
+      "name": "SA-Marge native project adapter",
+      "description": "Normalizes .spine/.skel inputs, merges skeleton data, resolves attachment assets and orchestrates atlas pack operations through a local Spine CLI.",
+      "status": "contract-documented / real-editor-unverified",
+      "integration": "documented-target-only",
+      "sourceRepository": "https://github.com/SpineAnimator/SA-Marge",
+      "documentationUrl": "https://github.com/SpineAnimator/SA-wiki"
+    },
+    {
+      "id": "spine-cli-local",
+      "name": "Local Spine CLI execution",
+      "description": "Licensed local Spine CLI 4.3.26 execution boundary. Requires explicit local authorization and RemoteView acceptance before remote management or diagnostics.",
+      "status": "blocked-unverified",
+      "integration": "not-connected",
+      "sourceRepository": "https://github.com/SpineAnimator/SA-Marge",
+      "documentationUrl": "https://github.com/SpineAnimator/SA-wiki"
+    },
+    {
+      "id": "provider-adapters",
+      "name": "Provider adapter interface",
+      "description": "Target interface for authenticated health, capability discovery, estimates, idempotent submit, status, artifact retrieval, cancellation and audit.",
+      "status": "proposed",
+      "integration": "not-implemented",
+      "documentationUrl": "https://github.com/SpineAnimator/SA-wiki"
+    }
+  ]
+}
