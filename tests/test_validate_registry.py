@@ -74,6 +74,18 @@ class RegistryValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(RegistryValidationError, "port"):
             validate_registry(malformed_port)
 
+
+    def test_rejects_external_source_repositories_and_non_wiki_documentation(self):
+        external_source = copy.deepcopy(self.registry)
+        external_source["adapters"][0]["sourceRepository"] = "https://github.com/attacker/project"
+        with self.assertRaisesRegex(RegistryValidationError, "SpineAnimator repository"):
+            validate_registry(external_source)
+
+        external_docs = copy.deepcopy(self.registry)
+        external_docs["adapters"][0]["documentationUrl"] = "https://github.com/SpineAnimator/scripts-psd-2-spine"
+        with self.assertRaisesRegex(RegistryValidationError, "SA-WIKI"):
+            validate_registry(external_docs)
+
     def test_rejects_invalid_calendar_dates_and_oversized_lists(self):
         invalid_date = copy.deepcopy(self.registry)
         invalid_date["updatedAt"] = "2026-02-31"
