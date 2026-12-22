@@ -78,7 +78,11 @@ def _https_url(value: object, field: str, allowed_hosts: set[str]) -> str:
         raise RegistryValidationError(f"{field} must use HTTPS")
     if (parsed.hostname or "").lower() not in allowed_hosts:
         raise RegistryValidationError(f"{field} uses an unapproved host")
-    if parsed.username or parsed.password or parsed.port is not None:
+    try:
+        port = parsed.port
+    except ValueError as error:
+        raise RegistryValidationError(f"{field} contains a malformed port") from error
+    if parsed.username or parsed.password or port is not None:
         raise RegistryValidationError(f"{field} must not contain credentials or a custom port")
     if parsed.query or parsed.fragment or not parsed.path.startswith("/"):
         raise RegistryValidationError(f"{field} must not contain a query or fragment")
@@ -153,7 +157,8 @@ def validate_registry(value: object) -> None:
             page_url = _https_url(
                 adapter["pagesUrl"], f"{field}.pagesUrl", {"spineanimator.github.io"}
             )
-            if len(urlsplit(page_url).path.strip("/").split("/")) < 1:
+            path_segments = [segment for segment in urlsplit(page_url).path.strip("/").split("/") if segment]
+            if not path_segments:
                 raise RegistryValidationError(f"{field}.pagesUrl must point to a Pages path")
 
 
