@@ -16,7 +16,7 @@ It does not store credentials, run customer workloads, proxy private artifacts o
 
 ## Current status
 
-The repository was initialized with a placeholder README. The Pages URL returned HTTP 404 when inspected on 2026-12-22. This commit adds static site source, a registry manifest, an architecture contract and a GitHub Actions Pages workflow. A successful Pages deployment must still be observed before the public URL is considered live.
+The repository was initialized with a placeholder README. The Pages URL initially returned HTTP 404. The static catalogue was subsequently published successfully by workflow run 51001945049; the latest static-fallback revision was published by run 51002203886. The public page and JSON manifest were fetched successfully after deployment.
 
 No provider adapter runtime is implemented or connected by this scaffold. The SA-Marge entry is a documented integration target only; SA-Marge does not fetch this manifest at runtime yet.
 
