@@ -62,6 +62,18 @@ class RegistryValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(RegistryValidationError, "host"):
             validate_registry(invalid_host)
 
+
+    def test_rejects_root_pages_url_and_malformed_port(self):
+        root_pages = copy.deepcopy(self.registry)
+        root_pages["adapters"][1]["pagesUrl"] = "https://spineanimator.github.io/"
+        with self.assertRaisesRegex(RegistryValidationError, "Pages path"):
+            validate_registry(root_pages)
+
+        malformed_port = copy.deepcopy(self.registry)
+        malformed_port["adapters"][1]["pagesUrl"] = "https://spineanimator.github.io:invalid/scripts-psd-2-spine/"
+        with self.assertRaisesRegex(RegistryValidationError, "port"):
+            validate_registry(malformed_port)
+
     def test_rejects_invalid_calendar_dates_and_oversized_lists(self):
         invalid_date = copy.deepcopy(self.registry)
         invalid_date["updatedAt"] = "2026-02-31"
