@@ -30,10 +30,14 @@
     <p>Public discovery catalogue for tool adapters, capability contracts, compatibility and evidence. This site is a metadata surface — not a job runner or privileged API.</p>
     <p><a href="https://github.com/SpineAnimator/SA-wiki">SA-WIKI · canonical engineering documentation</a> · <a href="https://github.com/SpineAnimator/tools-adapter">Source repository</a></p>
   </header>
-  <div class="notice" id="site-status">Loading registry…</div>
+  <div class="notice" id="site-status">Registry is informational only. Adapter runtime health is not implied by catalogue entries.</div>
   <section>
     <h2>Registered adapters</h2>
-    <div class="grid" id="adapters"></div>
+    <div class="grid" id="adapters">
+      <article><h2>SA-Marge native project adapter</h2><p>Normalizes Spine projects, merges skeleton data, resolves assets and orchestrates atlas packing through local Spine CLI.</p><div class="meta">Status: contract-documented / real-editor-unverified · Documentation target only</div><p><a href="https://github.com/SpineAnimator/SA-Marge">Source repository</a></p></article>
+      <article><h2>Local Spine CLI execution</h2><p>Licensed local Spine CLI 4.3.26 boundary. Requires local authorization and RemoteView acceptance.</p><div class="meta">Status: blocked / unverified · Not connected</div></article>
+      <article><h2>Provider adapter interface</h2><p>Target contract for authenticated health, capability discovery, idempotent jobs, artifact retrieval and audit.</p><div class="meta">Status: proposed · Not implemented</div></article>
+    </div>
   </section>
   <footer>
     <div>Registry is informational. Status claims require source, test and live health evidence.</div>
@@ -51,6 +55,7 @@
     document.getElementById("registry-version").textContent =
       "Registry schema " + registry.schemaVersion + " · Updated " + registry.updatedAt;
     status.textContent = registry.notice || "Registry loaded.";
+    list.replaceChildren();
     for (const adapter of registry.adapters || []) {
       const card = document.createElement("article");
       const title = document.createElement("h2");
