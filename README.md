@@ -18,7 +18,15 @@ It does not store credentials, run customer workloads, proxy private artifacts o
 
 The repository is a public static catalogue. The Pages workflow builds from `main`, validates the JSON registry and deploys the static site through GitHub Pages. Commit-specific publication evidence is available in the repository Actions history and the canonical SA-WIKI node record. The initial publication and follow-up deployments were successful; later catalogue changes continue to trigger this workflow.
 
-The registry lists the independent browser PSD intake tool as implemented with browser Pages E2E evidence. This does not claim a generated target ZIP or native Spine Editor acceptance. The SA-Marge entry remains a documented integration target only; SA-Marge does not fetch this manifest at runtime. No provider-adapter execution runtime is implemented or connected by this catalogue.
+The registry lists the independent browser PSD intake tool as implemented with browser Pages E2E evidence. This does not claim a generated target ZIP or native Spine Editor acceptance. SA-Marge has a metadata-only registry reader on Draft PR #1 feature branch; it is not merged to main and it does not execute adapters. No provider-adapter execution runtime is implemented or connected by this catalogue.
+
+## Registry contract and validation
+
+- `adapter-registry.schema.json` defines the public JSON contract.
+- `scripts/validate_registry.py` enforces the canonical node identity, strict fields, known adapter IDs, HTTPS host allowlists, real dates, bounded metadata, unique IDs and secret-like value checks.
+- Pull requests and main pushes run the standard-library Python tests and manifest validator before registry changes can be accepted.
+- The Pages workflow also runs the same checks before uploading the static publication artifact.
+- The static catalogue remains metadata-only; the validator does not make any adapter executable or healthy.
 
 ## Registered browser PSD intake
 

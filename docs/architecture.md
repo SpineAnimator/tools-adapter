@@ -49,9 +49,9 @@ Normalize lifecycle states to pending, accepted, running, succeeded, failed, can
 
 ## 5. SA-Marge relationship
 
-SA-Marge is listed as a documented integration target because its local agent has a native Spine CLI adapter path and asset/atlas orchestration. This registry does not currently drive SA-Marge runtime behavior: no registry fetch, discovery protocol or adapter invocation is implemented in SA-Marge.
+SA-Marge is listed as a documented integration target because its local agent has a native Spine CLI adapter path and asset/atlas orchestration. SA-Marge has a metadata-only reader on Draft [PR #1](https://github.com/SpineAnimator/SA-Marge/pull/1), branch `feat/unified-skeleton-api-catbox`. It pins one immutable registry commit, validates node/schema/adapter IDs, and maps links from local constants. This work is not merged into SA-Marge main and is not a runtime adapter connection. It must never invoke a provider or local CLI based on catalogue data.
 
-Before a runtime connection is added, define:
+Before an adapter execution connection is added, define:
 1. Versioned manifest schema and signature/provenance strategy.
 2. Explicit capability allowlist and compatibility range.
 3. Authenticated discovery endpoint or pinned manifest delivery.
@@ -72,6 +72,12 @@ The registry also lists `psd-to-spine-browser`, owned by [SpineAnimator/scripts-
 - Public GitHub Actions jobs and artifacts are public unless access controls prove otherwise.
 - No arbitrary command execution exposed through a public endpoint.
 - RemoteView remains mandatory for remote device management/diagnostics and must follow the canonical RemoteView Wiki-first policy. This repository does not bypass or replace RemoteView.
+
+## 6a. Registry validation
+
+The public manifest is validated by `adapter-registry.schema.json` and the dependency-free `scripts/validate_registry.py` validator. The validator enforces the fixed node identity, schema version, real calendar date, strict field sets, allowlisted adapter IDs, unique IDs, source/documentation/Pages host restrictions, no URL credentials or custom ports, bounded display text, and secret-like string rejection. Unit tests live in `tests/test_validate_registry.py`.
+
+Both the PR validation workflow and the Pages build should run the contract tests and manifest validator before a change can be published. These checks validate public metadata only; they do not perform authenticated health probes or runtime dispatch.
 
 ## 7. Publication and verification
 

@@ -45,7 +45,8 @@
       "description": "Target interface for authenticated health, capability discovery, estimates, idempotent submit, status, artifact retrieval, cancellation and audit.",
       "status": "proposed",
       "integration": "not-implemented",
-      "documentationUrl": "https://github.com/SpineAnimator/SA-wiki"
+      "documentationUrl": "https://github.com/SpineAnimator/SA-wiki",
+      "sourceRepository": "https://github.com/SpineAnimator/tools-adapter"
     }
   ]
 }

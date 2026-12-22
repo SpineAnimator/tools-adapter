@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spineanimator.github.io/tools-adapter/adapter-registry.schema.json",
+  "title": "SpineAnimator Tools Adapter Registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "updatedAt",
+    "node",
+    "notice",
+    "adapters"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "notice": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "role",
+        "repository",
+        "pages",
+        "wiki"
+      ],
+      "properties": {
+        "id": {
+          "const": "SA-INFRA-TOOLS-ADAPTER"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "role": {
+          "const": "public-static-adapter-catalogue"
+        },
+        "repository": {
+          "const": "https://github.com/SpineAnimator/tools-adapter"
+        },
+        "pages": {
+          "const": "https://spineanimator.github.io/tools-adapter/"
+        },
+        "wiki": {
+          "const": "https://github.com/SpineAnimator/SA-wiki"
+        }
+      }
+    },
+    "adapters": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "description",
+          "status",
+          "integration",
+          "sourceRepository",
+          "documentationUrl"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "sa-marge-native",
+              "psd-to-spine-browser",
+              "spine-cli-local",
+              "provider-adapters"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "integration": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180
+          },
+          "sourceRepository": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://github\\.com/SpineAnimator/[A-Za-z0-9_.-]+$"
+          },
+          "pagesUrl": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://spineanimator\\.github\\.io/[A-Za-z0-9_./-]+$"
+          },
+          "documentationUrl": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://github\\.com/SpineAnimator/SA-wiki(?:/.*)?$"
+          }
+        }
+      }
+    }
+  }
+}
