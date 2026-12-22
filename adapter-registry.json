@@ -21,6 +21,16 @@
       "documentationUrl": "https://github.com/SpineAnimator/SA-wiki"
     },
     {
+      "id": "psd-to-spine-browser",
+      "name": "Browser PSD-to-Spine intake",
+      "description": "Browser-side PSD/PSB intake and ag-psd parsing. Extracts layer hierarchy, visibility, bounds, composite and provenance, then prepares the versioned JSON handoff for downstream planning/export. Target ZIP and native Editor acceptance are separate gates.",
+      "status": "implemented",
+      "integration": "browser-pages-e2e-verified / planner-exporter-and-native-editor-acceptance-pending",
+      "sourceRepository": "https://github.com/SpineAnimator/scripts-psd-2-spine",
+      "pagesUrl": "https://spineanimator.github.io/scripts-psd-2-spine/",
+      "documentationUrl": "https://github.com/SpineAnimator/SA-wiki/blob/main/docs/97-browser-psd-intake-hidden-layer-api-contract-2026-12-22.md"
+    },
+    {
       "id": "spine-cli-local",
       "name": "Local Spine CLI execution",
       "description": "Licensed local Spine CLI 4.3.26 execution boundary. Requires explicit local authorization and RemoteView acceptance before remote management or diagnostics.",
