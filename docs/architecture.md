@@ -73,7 +73,7 @@ Before a runtime connection is added, define:
 
 The Pages workflow builds the static site from main using public GitHub-hosted runners. A successful workflow run proves publication only; it does not prove adapter runtime health.
 
-As of 2026-12-22, the repository initially contained only a 15-byte placeholder README and the Pages URL returned HTTP 404. Static source and a Pages workflow have now been added. Pages settings and a successful deployment are still a separate acceptance gate.
+As of 2026-12-22, the repository initially contained only a 15-byte placeholder README and the Pages URL returned HTTP 404. Static source and a Pages workflow were added. Workflow run 51001945049 succeeded, and follow-up run 51002203886 succeeded after adding static fallback cards. The live page and JSON manifest were fetched successfully after the second deployment. This verifies static publication only, not adapter runtime readiness.
 
 ## 8. Change control
 
