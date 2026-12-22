@@ -16,7 +16,7 @@ It does not store credentials, run customer workloads, proxy private artifacts o
 
 ## Current status
 
-The repository is a public static catalogue. GitHub Pages publication passed in runs 51001945049, 51002203886 and 51002381892; the latest recorded deployment used source head `3086fe0eb5ab1be58d93e080e3548145e267ca05`. The public page and JSON manifest were fetched successfully after deployment.
+The repository is a public static catalogue. The Pages workflow builds from `main`, validates the JSON registry and deploys the static site through GitHub Pages. Commit-specific publication evidence is available in the repository Actions history and the canonical SA-WIKI node record. The initial publication and follow-up deployments were successful; later catalogue changes continue to trigger this workflow.
 
 The registry lists the independent browser PSD intake tool as implemented with browser Pages E2E evidence. This does not claim a generated target ZIP or native Spine Editor acceptance. The SA-Marge entry remains a documented integration target only; SA-Marge does not fetch this manifest at runtime. No provider-adapter execution runtime is implemented or connected by this catalogue.
 
